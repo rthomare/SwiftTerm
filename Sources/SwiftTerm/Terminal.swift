@@ -5086,7 +5086,19 @@ open class Terminal {
     public func getTopVisibleRow() -> Int {
         return buffer.yDisp
     }
-    
+
+    /// Total number of lines in the active buffer, including scrollback.
+    /// Multiply by the view's cell height to get the full rendered content height.
+    public func getTotalLineCount() -> Int {
+        return buffer.lines.count
+    }
+
+    /// Index into the scrollback buffer of the first visible row when the scroll
+    /// position is at the bottom. The visible viewport is `lines[yBase ..< yBase + rows]`.
+    public func getBufferYBase() -> Int {
+        return buffer.yBase
+    }
+
     // ESC c Full Reset (RIS)
     /// This performs a full reset of the terminal, like a soft reset, but additionally resets the buffer conents and scroll area.
     /// for a soft reset see `softReset`
